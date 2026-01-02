@@ -18,9 +18,12 @@ class MazeGenerator
 
         if (success)
         {
-            Printer printer = new Printer(size);
-            printer.print();
+            Maze maze = new Maze(size);
+            maze.print();
             //Console.WriteLine($"Successfully parsed: {size}");
+        
+            maze.Initialize();
+            maze.print();
         }
 
 
