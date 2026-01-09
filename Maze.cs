@@ -35,6 +35,7 @@ namespace ConsoleApp1
         bool[,] visitedNodes;
 
         Coords[] travelOffsets = [new Coords(0,1), new Coords(0, -1), new Coords(1, 0), new Coords(-1, 0)];
+        int[] travelOptions = [1, 2, 3, 4];
         wallType[] offsetIndexToWallType = [wallType.vertical, wallType.vertical, wallType.horizontal, wallType.horizontal];
 
 
@@ -198,11 +199,13 @@ namespace ConsoleApp1
 
             while (visitedPath.Count != 0)
             {
-
+                // we could see if we could randomize the array of traveloptions and then pop them off from left to the right 
+                int[] localTravelOptions = travelOptions;
                 Console.WriteLine("entered first loop");
                 // get random adjacent index of current one
                 while (!isNodeVisted(prospectiveCoords) && !indexesAllUsed(pathIndexesUsed) )
                 {
+                    // we 
                     pathOption = rnd.Next(0, 4);
                     pathIndexesUsed[pathOption] = true;
                     Console.WriteLine("pathOption: " + pathOption);
